@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Todo Manager</title>
+  <style type="text/scss">
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+
+      .container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        max-width: 600px;
+        width: 100%;
+
+        h1 {
+          text-align: center;
+          color: #333;
+        }
+
+        form {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 25px;
+
+          input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+          }
+
+          button {
+            padding: 10px;
+            border: none;
+            background-color: #4caf50;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+
+            &:hover {
+              background-color: #45a049;
+            }
+          }
+        }
+
+        h2 {
+          margin-top: 30px;
+          color: #444;
+        }
+
+        ul {
+          list-style-type: none;
+          padding: 0;
+
+          .todo-item {
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: box-shadow 0.2s;
+
+            &:hover {
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .todo-text {
+              font-size: 16px;
+              color: #333;
+            }
+
+            .delete-btn {
+              background-color: #e74c3c;
+              color: white;
+              border: none;
+              padding: 6px 12px;
+              border-radius: 6px;
+              cursor: pointer;
+              font-size: 14px;
+              transition: background-color 0.2s ease-in-out;
+
+              &:hover {
+                background-color: #c0392b;
+              }
+            }
+          }
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Todo List</h1>
+
+    <form id="todoForm">
+      <input type="text" id="name" placeholder="Title" required />
+      <input type="text" id="rollnumber" placeholder="Body" required />
+      <button type="submit">Add Todo</button>
+    </form>
+
+    <h2>Current Todos:</h2>
+    <ul id="todoList"></ul>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3000/todo';
+
+    // Fetch and display todos
+    function loadTodos() {
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+          const list = document.getElementById('todoList');
+          list.innerHTML = '';
+          data.forEach(todo => {
+            const item = document.createElement('li');
+            item.className = 'todo-item';
+
+            const text = document.createElement('span');
+            text.className = 'todo-text';
+            text.textContent = `${todo.name} (${todo.rollnumber})`;
+
+            const btn = document.createElement('button');
+            btn.className = 'delete-btn';
+            btn.textContent = 'Delete';
+            btn.onclick = () => deleteTodo(todo.sno);
+
+            item.appendChild(text);
+            item.appendChild(btn);
+            list.appendChild(item);
+          });
+        })
+        .catch(err => {
+          alert("Error connecting to backend.");
+          console.error(err);
+        });
+    }
+
+    // Add new todo
+    document.getElementById('todoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const rollnumber = document.getElementById('rollnumber').value;
+
+      fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, rollnumber })
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert('Todo added successfully!');
+          loadTodos(); // refresh list
+          document.getElementById('todoForm').reset();
+        })
+        .catch(err => {
+          alert('Error adding todo');
+          console.error(err);
+        });
+    });
+
+    function deleteTodo(id) {
+      fetch(`${API_URL}/${id}`, {
+        method: 'DELETE'
+      })
+        .then(res => res.json())
+        .then(data => {
+          alert('Todo deleted successfully!');
+          loadTodos();
+        })
+        .catch(err => {
+          alert('Error deleting todo');
+          console.error(err);
+        });
+    }
+
+    // Initial load
+    loadTodos();
+  </script>
+</body>
+</html>
