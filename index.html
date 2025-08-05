@@ -2,121 +2,243 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Todo Manager</title>
-  <style type="text/scss">
+  <title>Todo Productivity Terminal</title>
+  <!-- Google Fonts - Fira Code -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+  <style>
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #f0f2f5;
+      font-family: 'Fira Code', 'Fira Mono', 'Consolas', 'Menlo', monospace;
+      background: linear-gradient(120deg, #111217, #181d26 80%);
       margin: 0;
-      padding: 40px;
+      padding: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
       display: flex;
-      justify-content: center;
-
-      .container {
-        background: white;
-        border-radius: 12px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        padding: 30px;
-        max-width: 600px;
-        width: 100%;
-
-        h1 {
-          text-align: center;
-          color: #333;
-        }
-
-        form {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          margin-bottom: 25px;
-
-          input {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
-          }
-
-          button {
-            padding: 10px;
-            border: none;
-            background-color: #4caf50;
-            color: white;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.2s ease-in-out;
-
-            &:hover {
-              background-color: #45a049;
-            }
-          }
-        }
-
-        h2 {
-          margin-top: 30px;
-          color: #444;
-        }
-
-        ul {
-          list-style-type: none;
-          padding: 0;
-
-          .todo-item {
-            background-color: #fafafa;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 12px 16px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: box-shadow 0.2s;
-
-            &:hover {
-              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-            }
-
-            .todo-text {
-              font-size: 16px;
-              color: #333;
-            }
-
-            .delete-btn {
-              background-color: #e74c3c;
-              color: white;
-              border: none;
-              padding: 6px 12px;
-              border-radius: 6px;
-              cursor: pointer;
-              font-size: 14px;
-              transition: background-color 0.2s ease-in-out;
-
-              &:hover {
-                background-color: #c0392b;
-              }
-            }
-          }
-        }
-      }
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .header-banner {
+      width: 100%;
+      background: #21cc44;
+      color: #111217;
+      text-align: center;
+      padding: 32px 0 8px 0;
+      margin-bottom: 24px;
+      font-size: 2.1rem;
+      letter-spacing: 1px;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 4px 24px #2ce59617;
+      font-weight: 700;
+      font-family: 'Fira Code', 'Fira Mono', monospace;
+      position: relative;
+    }
+    .header-banner .logo {
+      font-size: 2.3rem;
+      vertical-align: middle;
+      margin-right: 12px;
+      color: #203113;
+    }
+    .container {
+      background: #181c21dc;
+      border-radius: 12px;
+      box-shadow: 0 10px 38px rgba(40,255,100,0.08), 0 2px 22px #07bd3a18;
+      padding: 38px 30px 35px 30px;
+      max-width: 470px;
+      width: 95vw;
+      margin-top: -26px;
+      min-height: 484px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 2px solid #2ce59647;
+    }
+    h1 {
+      font-size: 1.3rem;
+      color: #22e37c;
+      margin: 0 0 11px 0;
+      letter-spacing:2px;
+      font-weight: 700;
+      text-shadow: 0 2px 20px #1bffb914;
+      font-family: inherit;
+    }
+    h2 {
+      margin-top: 24px;
+      margin-bottom: 10px;
+      color: #7aebd9;
+      font-size: 1rem;
+      letter-spacing: .5px;
+      text-align: center;
+      font-family: 'Fira Mono', monospace;
+    }
+    form {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      margin-bottom: 28px;
+      justify-content:center;
+    }
+    form input {
+      flex: 1 1 0;
+      background: #242A31;
+      padding: 12px 14px;
+      border: 2px solid #243d2c;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      color: #3cff91;
+      font-family: inherit;
+      transition: border-color .18s;
+      outline: none;
+      font-weight: 600;
+    }
+    form input:focus {
+      border-color: #17f087;
+      background: #151a1e;
+      color: #85ffab;
+    }
+    form button {
+      padding: 12px 20px;
+      border: none;
+      background: #19f58a;
+      color: #18201d;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 7px;
+      box-shadow: 0 1.5px 9px #33ff2d2a;
+      cursor: pointer;
+      margin-left: 2px;
+      transition: background .16s, transform .13s, color .16s;
+      display: flex;
+      align-items: center;
+      outline: none;
+      letter-spacing: 1px;
+    }
+    form button:hover, form button:focus {
+      background: #A9F040;
+      color: #062d16;
+      transform: translateY(-3px) scale(1.07);
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+      width: 100%;
+    }
+    .todo-item {
+      background: linear-gradient(90deg, #242A31 60%, #243d2c 100%);
+      border: 1.3px solid #383e3d;
+      border-left: 4px solid #19f58a;
+      border-radius: 7px;
+      padding: 12px 15px;
+      margin-bottom: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1.5px 9px #26ff6030, 0 0.5px 4px #19f58a11;
+      transition: box-shadow 0.19s, transform .13s;
+      opacity: 0;
+      animation: fadeInTodo .38s forwards;
+    }
+    @keyframes fadeInTodo {
+      0%   {opacity:0; transform: translateY(18px) scale(.95);}
+      100% {opacity:1; transform: none;}
+    }
+    .todo-item:hover {
+      box-shadow: 0 6px 22px #19f58a41, 0 1.5px 18px #4428ff11;
+      transform: scale(1.02) rotate(-0.7deg);
+      border-left: 6px solid #21cc44;
+      background: #101613;
+    }
+    .todo-text {
+      font-size: 1.03rem;
+      color: #83fa99;
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      font-family: 'Fira Mono', monospace;
+      letter-spacing:.3px;
+      user-select:text;
+    }
+    .todo-text::before {
+      content: ">";
+      color: #32ef76;
+      font-size: 1.2em;
+      margin-right: 10px;
+    }
+    .delete-btn {
+      background: #22262b;
+      color: #e53a3a;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-family: inherit;
+      font-weight: 700;
+      transition: background 0.13s, color .1s, transform .11s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      outline: none;
+      border: 2px solid #2d3037;
+      box-shadow: 0 3px 12px #bd293022;
+    }
+    .delete-btn:hover,
+    .delete-btn:focus {
+      background: #332426;
+      color: #fff;
+      transform: scale(1.06);
+      border-color: #e53a3a;
+    }
+    #todoList:empty::before {
+      content: "// No tasks. Time to code something awesome!";
+      color: #4bf53b;
+      font-size: 1.02rem;
+      font-style: italic;
+      font-family: inherit;
+      letter-spacing:.2px;
+    }
+    .footer-quote {
+      margin-top: 34px;
+      color: #93f9b9;
+      font-size: 1.01rem;
+      background: #181e22e6;
+      padding: 13px 16px 10px 17px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 470px;
+      box-shadow: 0 2px 20px #48f0cd16;
+      letter-spacing: 0.24px;
+      opacity: 0.74;
+      font-family: inherit;
+      border: 1.3px solid #1de3763c;
+    }
+    @media (max-width: 600px) {
+      .header-banner {font-size: 1.12rem; padding-top:28px;}
+      .container {padding: 17px 6vw;}
     }
   </style>
 </head>
 <body>
+  <div class="header-banner">
+    <span class="logo">🎯</span> Productivity Terminal – CS Edition
+  </div>
   <div class="container">
-    <h1>Todo List</h1>
+    <h1>// TODO: Refactor your success</h1>
 
-    <form id="todoForm">
-      <input type="text" id="name" placeholder="Title" required />
-      <input type="text" id="rollnumber" placeholder="Body" required />
-      <button type="submit">Add Todo</button>
+    <form id="todoForm" autocomplete="off">
+      <input type="text" id="name" placeholder="Task Title (e.g. Review PRs)" required maxlength="32" />
+      <input type="text" id="rollnumber" placeholder="Details (e.g. Fix bug #404)" required maxlength="64" />
+      <button type="submit" title="Add new todo"><span>+</span> Add</button>
     </form>
 
-    <h2>Current Todos:</h2>
+    <h2>// Code Queue:</h2>
     <ul id="todoList"></ul>
   </div>
-
+  <div class="footer-quote">
+    Code. Commit. Complete.<br>
+    <span style="color:#35f386;font-weight:600">// Stay sharp, coder!</span>
+  </div>
   <script>
     const API_URL = 'http://localhost:3000/todo';
 
@@ -133,11 +255,11 @@
 
             const text = document.createElement('span');
             text.className = 'todo-text';
-            text.textContent = `${todo.name} (${todo.rollnumber})`;
+            text.textContent = `${todo.name} ( ${todo.rollnumber} )`;
 
             const btn = document.createElement('button');
             btn.className = 'delete-btn';
-            btn.textContent = 'Delete';
+            btn.innerHTML = '<span>&#10006;</span> Delete';
             btn.onclick = () => deleteTodo(todo.sno);
 
             item.appendChild(text);
@@ -146,7 +268,7 @@
           });
         })
         .catch(err => {
-          alert("Error connecting to backend.");
+          alert("Error connecting to backend server.");
           console.error(err);
         });
     }
@@ -159,14 +281,11 @@
 
       fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({ name, rollnumber })
       })
         .then(res => res.json())
         .then(data => {
-          alert('Todo added successfully!');
           loadTodos(); // refresh list
           document.getElementById('todoForm').reset();
         })
@@ -182,7 +301,6 @@
       })
         .then(res => res.json())
         .then(data => {
-          alert('Todo deleted successfully!');
           loadTodos();
         })
         .catch(err => {
