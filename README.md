@@ -4,7 +4,7 @@ A full-stack Todo Manager application built using **Node.js** and **Express.js**
 
 This project allows users to:
 
-- ➕ Add new todos (Name & Roll Number)
+- ➕ Add new todos (Title & Body)
 - 📃 View all current todos
 - 🗑️ Delete any todo
 
